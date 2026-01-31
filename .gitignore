@@ -7,6 +7,12 @@ _site/
 # Cache
 .cache/
 
+# Eleventy-img cache
+.cache/eleventy-img/
+
+# Generated images (built from source)
+_site/img/
+
 # OS files
 .DS_Store
 Thumbs.db

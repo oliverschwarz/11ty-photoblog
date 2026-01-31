@@ -1,11 +1,152 @@
 import fs from "fs";
 import path from "path";
+import Image from "@11ty/eleventy-img";
 
 /**
  * Eleventy configuration for the photoblog
  * @param {import("@11ty/eleventy").UserConfig} eleventyConfig
  */
 export default function(eleventyConfig) {
+  // ============================================
+  // Image Optimization Configuration
+  // ============================================
+
+  /**
+   * Default image widths for responsive images
+   * These sizes cover common viewport sizes and device pixel ratios
+   */
+  const IMAGE_WIDTHS = [400, 800, 1200, 1600];
+
+  /**
+   * Default image quality (80-85 is good balance between size and quality)
+   */
+  const IMAGE_QUALITY = 85;
+
+  /**
+   * Async image shortcode for use in templates
+   * Generates responsive WebP images with lazy loading
+   *
+   * @param {string} src - Path to the source image
+   * @param {string} alt - Alt text for the image (required for accessibility)
+   * @param {string} sizes - Sizes attribute for responsive images (default: "100vw")
+   * @returns {Promise<string>} HTML picture element with responsive srcset
+   *
+   * Usage in templates:
+   *   {% image "./src/photos/album/photo.jpg", "Description of the photo" %}
+   *   {% image photo.path, photo.alt, "(max-width: 768px) 100vw, 50vw" %}
+   */
+  eleventyConfig.addAsyncShortcode("image", async function(src, alt, sizes = "100vw") {
+    // Alt text is required for accessibility
+    if (alt === undefined) {
+      throw new Error(`Missing alt text for image: ${src}`);
+    }
+
+    // Handle missing source gracefully
+    if (!src) {
+      console.warn("Image shortcode called without source path");
+      return "";
+    }
+
+    // Resolve the source path - handle both absolute and relative paths
+    let resolvedSrc = src;
+    if (!path.isAbsolute(src) && !src.startsWith("./")) {
+      // If relative path without ./, assume it's relative to src/
+      resolvedSrc = path.join(process.cwd(), "src", src);
+    } else if (src.startsWith("./")) {
+      resolvedSrc = path.join(process.cwd(), src.slice(2));
+    }
+
+    // Check if source file exists
+    if (!fs.existsSync(resolvedSrc)) {
+      console.warn(`Image not found: ${resolvedSrc}`);
+      // Return a placeholder or empty string for missing images
+      return `<!-- Image not found: ${src} -->`;
+    }
+
+    try {
+      const metadata = await Image(resolvedSrc, {
+        widths: IMAGE_WIDTHS,
+        formats: ["webp"],
+        outputDir: "./_site/img/",
+        urlPath: "/img/",
+        // Custom filename format: name-width.format
+        filenameFormat: function(id, src, width, format) {
+          const name = path.basename(src, path.extname(src));
+          return `${name}-${width}.${format}`;
+        },
+        // Configure image quality
+        sharpWebpOptions: {
+          quality: IMAGE_QUALITY,
+        },
+        // Use cache for faster rebuilds
+        cacheOptions: {
+          duration: "1d",
+          directory: ".cache",
+          removeUrlQueryParams: false,
+        },
+      });
+
+      const imageAttributes = {
+        alt,
+        sizes,
+        loading: "lazy",
+        decoding: "async",
+      };
+
+      return Image.generateHTML(metadata, imageAttributes);
+    } catch (error) {
+      console.error(`Error processing image ${src}:`, error.message);
+      return `<!-- Error processing image: ${src} -->`;
+    }
+  });
+
+  /**
+   * Synchronous image metadata function for use in collections and data files
+   * Returns image metadata without generating HTML
+   *
+   * @param {string} src - Path to the source image
+   * @returns {Object|null} Image metadata or null if image not found
+   *
+   * Usage:
+   *   In collections or data files where async is not available
+   */
+  eleventyConfig.addFilter("getImageMetadata", function(src) {
+    if (!src) {
+      return null;
+    }
+
+    // Resolve the source path
+    let resolvedSrc = src;
+    if (!path.isAbsolute(src) && !src.startsWith("./")) {
+      resolvedSrc = path.join(process.cwd(), "src", src);
+    } else if (src.startsWith("./")) {
+      resolvedSrc = path.join(process.cwd(), src.slice(2));
+    }
+
+    // Check if source file exists
+    if (!fs.existsSync(resolvedSrc)) {
+      return null;
+    }
+
+    // Use statsSync for synchronous access
+    try {
+      const stats = Image.statsSync(resolvedSrc, {
+        widths: IMAGE_WIDTHS,
+        formats: ["webp"],
+        outputDir: "./_site/img/",
+        urlPath: "/img/",
+        filenameFormat: function(id, src, width, format) {
+          const name = path.basename(src, path.extname(src));
+          return `${name}-${width}.${format}`;
+        },
+      });
+
+      return stats;
+    } catch (error) {
+      console.warn(`Could not get image stats for ${src}:`, error.message);
+      return null;
+    }
+  });
   // Passthrough copy for static assets
   eleventyConfig.addPassthroughCopy("src/assets");
 

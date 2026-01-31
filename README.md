@@ -62,6 +62,46 @@ The built site will be in the `_site` directory.
 - Photos will be automatically converted to WebP
 - EXIF data will be extracted and displayed if available
 
+## Image Optimization
+
+The photoblog uses [@11ty/eleventy-img](https://www.11ty.dev/docs/plugins/image/) for automatic image optimization.
+
+### How It Works
+
+1. **Input formats**: JPEG (.jpg, .jpeg), PNG (.png)
+2. **Output format**: WebP (optimized for web delivery)
+3. **Responsive sizes**: Images are generated in multiple widths (400, 800, 1200, 1600 pixels)
+4. **Quality**: 85% quality setting for optimal balance between file size and visual quality
+
+### Responsive Images
+
+The image shortcode generates a `<picture>` element with:
+- Multiple `srcset` entries for different viewport sizes
+- `sizes` attribute for responsive behavior
+- `loading="lazy"` for lazy loading below the fold
+- `decoding="async"` for non-blocking image decode
+
+### Usage in Templates
+
+```nunjucks
+{# Basic usage #}
+{% image "./src/photos/album/photo.jpg", "A beautiful sunset" %}
+
+{# With custom sizes attribute #}
+{% image "./src/photos/album/photo.jpg", "A beautiful sunset", "(max-width: 768px) 100vw, 50vw" %}
+
+{# Using the photo partial #}
+{% set photo = { path: "./src/photos/album/photo.jpg", alt: "Description", caption: "Optional caption" } %}
+{% include "partials/photo.njk" %}
+```
+
+### Performance Benefits
+
+- **Smaller file sizes**: WebP typically provides 25-35% smaller files than JPEG
+- **Responsive delivery**: Browsers download appropriately sized images
+- **Lazy loading**: Images below the fold load on demand
+- **Caching**: Processed images are cached for faster rebuilds
+
 ## Configuration
 
 Configuration options will be available in `src/_data/site.json` (coming in future version).
