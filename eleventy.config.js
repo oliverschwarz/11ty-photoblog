@@ -6,8 +6,9 @@ export default function(eleventyConfig) {
   // Passthrough copy for static assets
   eleventyConfig.addPassthroughCopy("src/assets");
 
-  // Watch for changes in CSS files
+  // Watch for changes in CSS and JS files
   eleventyConfig.addWatchTarget("src/assets/css/");
+  eleventyConfig.addWatchTarget("src/assets/js/");
 
   // Collection for all photo albums
   eleventyConfig.addCollection("albums", function(collectionApi) {
