@@ -348,3 +348,147 @@ button:focus-visible {
 .mb-md { margin-bottom: var(--spacing-md); }
 .mb-lg { margin-bottom: var(--spacing-lg); }
 .mb-xl { margin-bottom: var(--spacing-xl); }
+
+/* ==========================================================================
+   Albums Grid
+   ========================================================================== */
+
+.albums-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+}
+
+/* ==========================================================================
+   Album Card (for listings)
+   ========================================================================== */
+
+.album-card {
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  transition: border-color 0.2s ease;
+}
+
+.album-card:hover {
+  border-color: var(--color-accent);
+}
+
+.album-card-link {
+  display: block;
+  padding: var(--spacing-lg);
+  text-decoration: none;
+  color: inherit;
+}
+
+.album-card-title {
+  font-size: 1.25rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.album-card-description {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  margin-bottom: var(--spacing-md);
+  line-height: 1.5;
+}
+
+.album-card-meta {
+  display: flex;
+  gap: var(--spacing-md);
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.album-card-count,
+.album-card-date {
+  display: inline-block;
+}
+
+/* ==========================================================================
+   Album Page (individual album view)
+   ========================================================================== */
+
+.album-header {
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.album-title {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.album-description {
+  font-size: 1.125rem;
+  color: var(--color-muted);
+  margin-bottom: var(--spacing-md);
+}
+
+.album-meta {
+  display: flex;
+  gap: var(--spacing-md);
+  font-size: 0.875rem;
+}
+
+.album-photo-count,
+.album-date {
+  display: inline-block;
+}
+
+.album-footer {
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.back-link {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.back-link:hover,
+.back-link:focus {
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   Home Album Display
+   ========================================================================== */
+
+.home-album-header {
+  margin-bottom: var(--spacing-xl);
+}
+
+.home-album-title {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.home-album-description {
+  font-size: 1.125rem;
+  color: var(--color-muted);
+}
+
+.home-album-footer {
+  padding-top: var(--spacing-lg);
+}
+
+.view-album-link {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.view-album-link:hover,
+.view-album-link:focus {
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   Photo Grid (placeholder - will be expanded later)
+   ========================================================================== */
+
+.photo-grid {
+  margin-top: var(--spacing-lg);
+}

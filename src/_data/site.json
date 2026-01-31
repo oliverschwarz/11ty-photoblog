@@ -1,0 +1,7 @@
+{
+  "title": "Photoblog",
+  "description": "A minimalistic photoblog where photos speak for themselves",
+  "author": "Photographer",
+  "defaultAlbum": "sample-album",
+  "baseUrl": "https://example.com"
+}

@@ -1,0 +1,42 @@
+---
+pagination:
+  data: collections.albums
+  size: 1
+  alias: album
+permalink: "albums/{{ album.slug }}/"
+layout: base.njk
+eleventyComputed:
+  title: "{{ album.title }}"
+  description: "{{ album.description }}"
+---
+
+<article class="album">
+  <header class="album-header">
+    <h1 class="album-title">{{ album.title }}</h1>
+    {% if album.description %}
+      <p class="album-description">{{ album.description }}</p>
+    {% endif %}
+    <p class="album-meta text-muted">
+      <span class="album-photo-count">{{ album.photoCount }} photo{% if album.photoCount != 1 %}s{% endif %}</span>
+      {% if album.date %}
+        <span class="album-date">{{ album.date }}</span>
+      {% endif %}
+    </p>
+  </header>
+
+  <div class="album-content">
+    {% if album.photoCount > 0 %}
+      <div class="photo-grid">
+        {# Photo grid will be implemented in a later phase #}
+        {# Each photo will be processed and displayed here #}
+        <p class="text-muted">Photo grid coming soon. {{ album.photoCount }} photos in this album.</p>
+      </div>
+    {% else %}
+      <p class="text-muted">No photos in this album yet. Add images to <code>src/photos/{{ album.folderName }}/</code> to see them here.</p>
+    {% endif %}
+  </div>
+
+  <footer class="album-footer mt-xl">
+    <a href="/albums/" class="back-link">&larr; Back to all albums</a>
+  </footer>
+</article>

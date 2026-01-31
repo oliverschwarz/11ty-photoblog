@@ -1,0 +1,34 @@
+---
+title: Albums
+layout: base.njk
+description: Browse all photo albums
+---
+
+<h1>Albums</h1>
+
+{% if collections.albums.length > 0 %}
+  <p class="text-muted mb-lg">Browse {{ collections.albums.length }} album{% if collections.albums.length != 1 %}s{% endif %}</p>
+
+  <div class="albums-grid">
+    {% for album in collections.albums %}
+      <article class="album-card">
+        <a href="/albums/{{ album.slug }}/" class="album-card-link">
+          <div class="album-card-content">
+            <h2 class="album-card-title">{{ album.title }}</h2>
+            {% if album.description %}
+              <p class="album-card-description">{{ album.description }}</p>
+            {% endif %}
+            <p class="album-card-meta">
+              <span class="album-card-count">{{ album.photoCount }} photo{% if album.photoCount != 1 %}s{% endif %}</span>
+              {% if album.date %}
+                <span class="album-card-date">{{ album.date }}</span>
+              {% endif %}
+            </p>
+          </div>
+        </a>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="text-muted">No albums yet. Add photos to <code>src/photos/</code> to get started.</p>
+{% endif %}

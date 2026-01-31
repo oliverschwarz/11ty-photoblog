@@ -4,5 +4,41 @@ layout: base.njk
 description: A minimalistic photoblog where photos speak for themselves.
 ---
 
-<h1>Welcome</h1>
-<p class="text-muted">A minimalistic photoblog. Photos coming soon.</p>
+{% set defaultAlbum = collections.albums | getDefaultAlbum(site.defaultAlbum) %}
+
+{% if defaultAlbum %}
+  <section class="home-album">
+    <header class="home-album-header">
+      <h1 class="home-album-title">{{ defaultAlbum.title }}</h1>
+      {% if defaultAlbum.description %}
+        <p class="home-album-description">{{ defaultAlbum.description }}</p>
+      {% endif %}
+    </header>
+
+    <div class="home-album-content">
+      {% if defaultAlbum.photoCount > 0 %}
+        <div class="photo-grid">
+          {# Photo grid will be implemented in a later phase #}
+          <p class="text-muted">Photo grid coming soon. {{ defaultAlbum.photoCount }} photos in this album.</p>
+        </div>
+      {% else %}
+        <p class="text-muted">No photos yet. Add images to <code>src/photos/{{ defaultAlbum.folderName }}/</code> to get started.</p>
+      {% endif %}
+    </div>
+
+    <footer class="home-album-footer mt-lg">
+      <a href="/albums/{{ defaultAlbum.slug }}/" class="view-album-link">View full album &rarr;</a>
+    </footer>
+  </section>
+{% else %}
+  <section class="home-welcome">
+    <h1>Welcome</h1>
+    <p class="text-muted">A minimalistic photoblog where photos speak for themselves.</p>
+
+    {% if collections.albums.length > 0 %}
+      <p class="mt-lg"><a href="/albums/">Browse {{ collections.albums.length }} album{% if collections.albums.length != 1 %}s{% endif %}</a></p>
+    {% else %}
+      <p class="mt-lg text-muted">No albums yet. Create an album folder in <code>src/photos/</code> with an <code>album.json</code> file to get started.</p>
+    {% endif %}
+  </section>
+{% endif %}
