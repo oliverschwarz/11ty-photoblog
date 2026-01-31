@@ -1,0 +1,31 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+{%- set now = "" | currentDate %}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.title }}</title>
+  <subtitle>{{ site.description }}</subtitle>
+  <link href="{{ site.baseUrl }}/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="{{ site.baseUrl }}/" rel="alternate" type="text/html"/>
+  <id>{{ site.baseUrl }}/</id>
+  <updated>{{ now | dateToRfc3339 }}</updated>
+  <author>
+    <name>{{ site.author }}</name>
+  </author>
+  <generator uri="https://www.11ty.dev/" version="{{ eleventy.version }}">Eleventy</generator>
+  {%- for photo in collections.photos | reverse %}{% if loop.index <= 20 %}
+  <entry>
+    <title>{{ photo.alt }} - {{ photo.albumTitle }}</title>
+    <link href="{{ site.baseUrl }}/albums/{{ photo.album }}/{{ photo.slug }}/"/>
+    <id>{{ site.baseUrl }}/albums/{{ photo.album }}/{{ photo.slug }}/</id>
+    <updated>{{ now | dateToRfc3339 }}</updated>
+    <summary type="text">Photo from the album "{{ photo.albumTitle }}"</summary>
+    <content type="html"><![CDATA[
+      <p><img src="{{ site.baseUrl }}/img/{{ photo.slug }}-800.webp" alt="{{ photo.alt }}" width="800"/></p>
+      <p>From the album <a href="{{ site.baseUrl }}/albums/{{ photo.album }}/">{{ photo.albumTitle }}</a></p>
+    ]]></content>
+  </entry>
+  {%- endif %}{%- endfor %}
+</feed>

@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import Image from "@11ty/eleventy-img";
 import exifr from "exifr";
+import pluginRss from "@11ty/eleventy-plugin-rss";
 
 // ============================================
 // EXIF Data Cache and Utilities
@@ -76,6 +77,17 @@ async function getExifData(imagePath) {
  * @param {import("@11ty/eleventy").UserConfig} eleventyConfig
  */
 export default function(eleventyConfig) {
+  // ============================================
+  // RSS Feed Plugin
+  // ============================================
+
+  eleventyConfig.addPlugin(pluginRss);
+
+  // Filter to get current date for feed
+  eleventyConfig.addFilter("currentDate", function() {
+    return new Date();
+  });
+
   // ============================================
   // Image Optimization Configuration
   // ============================================

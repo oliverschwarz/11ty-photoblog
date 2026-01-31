@@ -309,10 +309,33 @@ button:focus-visible {
   border-top: 1px solid var(--color-border);
 }
 
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
 .footer-text {
   font-size: 0.875rem;
   color: var(--color-muted);
   margin: 0;
+}
+
+.footer-rss {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  text-decoration: none;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-rss:hover,
+.footer-rss:focus {
+  color: var(--color-text);
+  border-color: var(--color-accent);
 }
 
 /* ==========================================================================

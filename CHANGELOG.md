@@ -21,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Responsive CSS grid gallery with square aspect ratio thumbnails
 - Gallery hover effects with subtle zoom
 - Touch-friendly gallery for mobile devices
+- RSS/Atom feed at `/feed.xml` with recent photos
+- Feed autodiscovery link in HTML head
+- RSS link in site footer
 
 ## [0.1.0] - 2026-01-31
 
