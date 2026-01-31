@@ -1,0 +1,33 @@
+{% extends "layouts/base.njk" %}
+
+{% block content %}
+<article class="photo-page">
+  {% set exif = photo.path | getCachedExif %}
+
+  <header class="photo-page-header">
+    <nav class="photo-breadcrumb" aria-label="Breadcrumb">
+      <a href="/albums/">Albums</a>
+      <span class="breadcrumb-separator" aria-hidden="true">/</span>
+      <a href="/albums/{{ photo.album }}/">{{ photo.albumTitle }}</a>
+      <span class="breadcrumb-separator" aria-hidden="true">/</span>
+      <span class="breadcrumb-current">{{ photo.index + 1 }} of {{ photo.total }}</span>
+    </nav>
+  </header>
+
+  <figure class="photo-page-image">
+    {% image photo.path, photo.alt, "(max-width: 1200px) 100vw, 1200px" %}
+  </figure>
+
+  <footer class="photo-page-footer">
+    {% if exif %}
+      <div class="photo-page-exif">
+        {% include "partials/exif.njk" %}
+      </div>
+    {% endif %}
+
+    {% set prevPhoto = collections.photos | getPrevPhoto(photo) %}
+    {% set nextPhoto = collections.photos | getNextPhoto(photo) %}
+    {% include "partials/photo-nav.njk" %}
+  </footer>
+</article>
+{% endblock %}

@@ -9,7 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Nothing yet
+- Individual photo pages with dedicated URLs (`/albums/{album-slug}/{photo-slug}/`)
+- Photo page layout with full-size image display and breadcrumb navigation
+- Previous/next photo navigation with keyboard shortcuts (arrow keys, Escape)
+- Photo navigation partial with accessible controls
+- `photos` collection in Eleventy for individual photo pagination
+- `photoSlug` filter for generating URL-friendly photo slugs
+- `getPrevPhoto` and `getNextPhoto` filters for photo navigation
+- Photo grid layout in album pages linking to individual photos
+- Photo page CSS styles with responsive design
+- Sample photos in sample-album for testing
 
 ## [0.1.0] - 2026-01-31
 

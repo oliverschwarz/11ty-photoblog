@@ -1,0 +1,52 @@
+{#
+  Photo Navigation Partial
+
+  Provides previous/next navigation and back to album link.
+  Also displays keyboard navigation hints.
+
+  Parameters (passed as variables):
+    - prevPhoto: Previous photo object (or null)
+    - nextPhoto: Next photo object (or null)
+    - photo: Current photo object with album info
+
+  Usage:
+    {% set prevPhoto = collections.photos | getPrevPhoto(photo) %}
+    {% set nextPhoto = collections.photos | getNextPhoto(photo) %}
+    {% include "partials/photo-nav.njk" %}
+#}
+
+<nav class="photo-nav" aria-label="Photo navigation">
+  <div class="photo-nav-links">
+    {% if prevPhoto %}
+      <a href="/albums/{{ prevPhoto.album }}/{{ prevPhoto.slug }}/" class="photo-nav-link photo-nav-prev" rel="prev" data-nav="prev">
+        <span class="photo-nav-arrow" aria-hidden="true">&larr;</span>
+        <span class="photo-nav-label">Previous</span>
+      </a>
+    {% else %}
+      <span class="photo-nav-link photo-nav-prev photo-nav-disabled" aria-hidden="true">
+        <span class="photo-nav-arrow">&larr;</span>
+        <span class="photo-nav-label">Previous</span>
+      </span>
+    {% endif %}
+
+    <a href="/albums/{{ photo.album }}/" class="photo-nav-link photo-nav-album" data-nav="album">
+      <span class="photo-nav-label">Back to album</span>
+    </a>
+
+    {% if nextPhoto %}
+      <a href="/albums/{{ nextPhoto.album }}/{{ nextPhoto.slug }}/" class="photo-nav-link photo-nav-next" rel="next" data-nav="next">
+        <span class="photo-nav-label">Next</span>
+        <span class="photo-nav-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    {% else %}
+      <span class="photo-nav-link photo-nav-next photo-nav-disabled" aria-hidden="true">
+        <span class="photo-nav-label">Next</span>
+        <span class="photo-nav-arrow">&rarr;</span>
+      </span>
+    {% endif %}
+  </div>
+
+  <p class="photo-nav-hint text-muted">
+    <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to navigate, <kbd>Esc</kbd> for album
+  </p>
+</nav>

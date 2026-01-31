@@ -1,0 +1,11 @@
+---
+pagination:
+  data: collections.photos
+  size: 1
+  alias: photo
+permalink: "albums/{{ photo.album }}/{{ photo.slug }}/"
+layout: photo.njk
+eleventyComputed:
+  title: "Photo {{ photo.index + 1 }} of {{ photo.total }} - {{ photo.albumTitle }}"
+  description: "{{ photo.alt }} from the album {{ photo.albumTitle }}"
+---

@@ -224,6 +224,62 @@ export default function(eleventyConfig) {
   eleventyConfig.addWatchTarget("src/assets/js/");
   eleventyConfig.addWatchTarget("src/photos/");
 
+  // Collection for individual photos (for photo pages)
+  // Creates a flat list of all photos with album context for pagination
+  eleventyConfig.addCollection("photos", function(collectionApi) {
+    const photosDir = path.join(process.cwd(), "src/photos");
+    const photos = [];
+
+    if (!fs.existsSync(photosDir)) {
+      return photos;
+    }
+
+    const entries = fs.readdirSync(photosDir, { withFileTypes: true });
+    const photoExtensions = [".jpg", ".jpeg", ".png", ".webp"];
+
+    for (const entry of entries) {
+      if (entry.isDirectory()) {
+        const albumJsonPath = path.join(photosDir, entry.name, "album.json");
+
+        if (fs.existsSync(albumJsonPath)) {
+          try {
+            const albumData = JSON.parse(fs.readFileSync(albumJsonPath, "utf8"));
+            const albumDir = path.join(photosDir, entry.name);
+            const files = fs.readdirSync(albumDir)
+              .filter(file => {
+                const ext = path.extname(file).toLowerCase();
+                return photoExtensions.includes(ext);
+              })
+              .sort(); // Sort alphabetically for consistent ordering
+
+            const albumSlug = albumData.slug || entry.name;
+
+            files.forEach((file, index) => {
+              const filename = file;
+              const slug = path.basename(file, path.extname(file)).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+              photos.push({
+                filename: filename,
+                slug: slug,
+                path: `./src/photos/${entry.name}/${file}`,
+                alt: file.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " "),
+                album: albumSlug,
+                albumTitle: albumData.title,
+                albumFolder: entry.name,
+                index: index,
+                total: files.length
+              });
+            });
+          } catch (e) {
+            console.warn(`Warning: Could not parse album.json in ${entry.name}:`, e.message);
+          }
+        }
+      }
+    }
+
+    return photos;
+  });
+
   // Collection for all photo albums
   // Reads album.json files from subfolders in src/photos/
   // Each photo includes its path for EXIF lookup
@@ -303,6 +359,44 @@ export default function(eleventyConfig) {
       return null;
     }
     return albums.find(album => album.slug === slug) || null;
+  });
+
+  // Filter to generate a URL-friendly slug from a filename
+  eleventyConfig.addFilter("photoSlug", function(filename) {
+    if (!filename) {
+      return "";
+    }
+    // Remove extension and convert to lowercase slug
+    return path.basename(filename, path.extname(filename))
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  });
+
+  // Filter to get previous photo in the same album
+  eleventyConfig.addFilter("getPrevPhoto", function(photos, currentPhoto) {
+    if (!photos || !currentPhoto) {
+      return null;
+    }
+    const albumPhotos = photos.filter(p => p.album === currentPhoto.album);
+    const currentIndex = albumPhotos.findIndex(p => p.slug === currentPhoto.slug);
+    if (currentIndex > 0) {
+      return albumPhotos[currentIndex - 1];
+    }
+    return null;
+  });
+
+  // Filter to get next photo in the same album
+  eleventyConfig.addFilter("getNextPhoto", function(photos, currentPhoto) {
+    if (!photos || !currentPhoto) {
+      return null;
+    }
+    const albumPhotos = photos.filter(p => p.album === currentPhoto.album);
+    const currentIndex = albumPhotos.findIndex(p => p.slug === currentPhoto.slug);
+    if (currentIndex >= 0 && currentIndex < albumPhotos.length - 1) {
+      return albumPhotos[currentIndex + 1];
+    }
+    return null;
   });
 
   // ============================================

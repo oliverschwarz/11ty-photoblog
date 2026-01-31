@@ -28,12 +28,11 @@ eleventyComputed:
     {% if album.photoCount > 0 %}
       <div class="photo-grid">
         {% for photoItem in album.photos %}
-          {% set photo = {
-            path: photoItem.path,
-            alt: photoItem.alt,
-            exif: photoItem.path | getCachedExif
-          } %}
-          {% include "partials/photo.njk" %}
+          <a href="/albums/{{ album.slug }}/{{ photoItem.filename | photoSlug }}/" class="photo-grid-link">
+            <figure class="photo">
+              {% image photoItem.path, photoItem.alt, "(max-width: 768px) 100vw, 33vw" %}
+            </figure>
+          </a>
         {% endfor %}
       </div>
     {% else %}
