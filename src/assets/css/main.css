@@ -486,7 +486,87 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   Photo Grid
+   Gallery Grid
+   ========================================================================== */
+
+/*
+ * Gallery Design Decision:
+ * Using square aspect ratio (1:1) for thumbnails with object-fit: cover.
+ * This provides a consistent, visually balanced grid while preserving
+ * the full image on individual photo pages.
+ */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg) 0;
+}
+
+/* On larger screens, show more columns */
+@media (min-width: 1200px) {
+  .gallery {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
+
+/* Single column on very small screens */
+@media (max-width: 480px) {
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+}
+
+.gallery-item {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--color-border);
+}
+
+.gallery-item:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.gallery-figure {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gallery-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+/* Hover effect - subtle zoom */
+.gallery-item:hover .gallery-figure img,
+.gallery-item:focus .gallery-figure img {
+  transform: scale(1.03);
+}
+
+/* Slight dim on hover to indicate interactivity */
+.gallery-item:hover .gallery-figure img {
+  opacity: 0.92;
+}
+
+/* Remove hover effects on touch devices */
+@media (hover: none) {
+  .gallery-item:hover .gallery-figure img {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Photo Grid (legacy - kept for compatibility)
    ========================================================================== */
 
 .photo-grid {

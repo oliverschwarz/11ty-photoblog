@@ -17,14 +17,13 @@ description: A minimalistic photoblog where photos speak for themselves.
 
     <div class="home-album-content">
       {% if defaultAlbum.photoCount > 0 %}
-        <div class="photo-grid">
+        <div class="gallery">
           {% for photoItem in defaultAlbum.photos %}
-            {% set photo = {
-              path: photoItem.path,
-              alt: photoItem.alt,
-              exif: photoItem.path | getCachedExif
-            } %}
-            {% include "partials/photo.njk" %}
+            <a href="/albums/{{ defaultAlbum.slug }}/{{ photoItem.filename | photoSlug }}/" class="gallery-item">
+              <figure class="gallery-figure">
+                {% image photoItem.path, photoItem.alt, "(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw" %}
+              </figure>
+            </a>
           {% endfor %}
         </div>
       {% else %}

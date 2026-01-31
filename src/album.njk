@@ -26,11 +26,11 @@ eleventyComputed:
 
   <div class="album-content">
     {% if album.photoCount > 0 %}
-      <div class="photo-grid">
+      <div class="gallery">
         {% for photoItem in album.photos %}
-          <a href="/albums/{{ album.slug }}/{{ photoItem.filename | photoSlug }}/" class="photo-grid-link">
-            <figure class="photo">
-              {% image photoItem.path, photoItem.alt, "(max-width: 768px) 100vw, 33vw" %}
+          <a href="/albums/{{ album.slug }}/{{ photoItem.filename | photoSlug }}/" class="gallery-item">
+            <figure class="gallery-figure">
+              {% image photoItem.path, photoItem.alt, "(max-width: 480px) 100vw, (max-width: 768px) 50vw, 33vw" %}
             </figure>
           </a>
         {% endfor %}

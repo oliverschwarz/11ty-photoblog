@@ -16,9 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `photos` collection in Eleventy for individual photo pagination
 - `photoSlug` filter for generating URL-friendly photo slugs
 - `getPrevPhoto` and `getNextPhoto` filters for photo navigation
-- Photo grid layout in album pages linking to individual photos
 - Photo page CSS styles with responsive design
 - Sample photos in sample-album for testing
+- Responsive CSS grid gallery with square aspect ratio thumbnails
+- Gallery hover effects with subtle zoom
+- Touch-friendly gallery for mobile devices
 
 ## [0.1.0] - 2026-01-31
 
