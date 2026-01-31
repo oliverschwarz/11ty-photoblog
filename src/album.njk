@@ -27,9 +27,14 @@ eleventyComputed:
   <div class="album-content">
     {% if album.photoCount > 0 %}
       <div class="photo-grid">
-        {# Photo grid will be implemented in a later phase #}
-        {# Each photo will be processed and displayed here #}
-        <p class="text-muted">Photo grid coming soon. {{ album.photoCount }} photos in this album.</p>
+        {% for photoItem in album.photos %}
+          {% set photo = {
+            path: photoItem.path,
+            alt: photoItem.alt,
+            exif: photoItem.path | getCachedExif
+          } %}
+          {% include "partials/photo.njk" %}
+        {% endfor %}
       </div>
     {% else %}
       <p class="text-muted">No photos in this album yet. Add images to <code>src/photos/{{ album.folderName }}/</code> to see them here.</p>

@@ -492,3 +492,84 @@ button:focus-visible {
 .photo-grid {
   margin-top: var(--spacing-lg);
 }
+
+/* ==========================================================================
+   Photo Component
+   ========================================================================== */
+
+.photo {
+  margin: 0;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photo-caption {
+  margin-top: var(--spacing-sm);
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.photo-caption-text {
+  margin: 0 0 var(--spacing-xs) 0;
+}
+
+.photo-caption-text:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   EXIF Data Display
+   ========================================================================== */
+
+.exif-data {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm) var(--spacing-md);
+  margin-top: var(--spacing-sm);
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  line-height: 1.4;
+}
+
+.exif-item {
+  display: inline-block;
+}
+
+.exif-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs) var(--spacing-sm);
+}
+
+/* Separator between settings items */
+.exif-settings .exif-item:not(:last-child)::after {
+  content: "\00b7";
+  margin-left: var(--spacing-sm);
+  color: var(--color-border);
+}
+
+/* Vertical layout option - use class "exif-data--vertical" */
+.exif-data--vertical {
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.exif-data--vertical .exif-settings {
+  flex-direction: row;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .exif-data {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .exif-settings {
+    margin-top: var(--spacing-xs);
+  }
+}

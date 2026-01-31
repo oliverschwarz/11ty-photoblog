@@ -2,19 +2,21 @@
   Photo Display Partial
 
   Displays a responsive, optimized photo using the image shortcode.
-  Handles alt text and optional caption display.
+  Handles alt text, optional caption, and EXIF data display.
 
   Parameters (passed via the `photo` object):
     - photo.path: Path to the image file (required)
     - photo.alt: Alt text for accessibility (required)
     - photo.caption: Optional caption to display below the image
     - photo.sizes: Optional sizes attribute (default: "100vw")
+    - photo.exif: Optional EXIF data object with camera/lens/settings
+    - photo.showExif: Optional boolean to control EXIF display (default: true if exif exists)
 
   Usage:
     {% include "partials/photo.njk" %}
 
     With variables:
-    {% set photo = { path: "./src/photos/album/image.jpg", alt: "Description", caption: "Optional caption" } %}
+    {% set photo = { path: "./src/photos/album/image.jpg", alt: "Description", caption: "Optional caption", exif: exifData } %}
     {% include "partials/photo.njk" %}
 #}
 
@@ -22,9 +24,16 @@
   <figure class="photo">
     {% image photo.path, photo.alt or "", photo.sizes or "100vw" %}
 
-    {% if photo.caption %}
+    {% if photo.caption or (photo.exif and photo.showExif !== false) %}
       <figcaption class="photo-caption">
-        {{ photo.caption }}
+        {% if photo.caption %}
+          <p class="photo-caption-text">{{ photo.caption }}</p>
+        {% endif %}
+
+        {% if photo.exif and photo.showExif !== false %}
+          {% set exif = photo.exif %}
+          {% include "partials/exif.njk" %}
+        {% endif %}
       </figcaption>
     {% endif %}
   </figure>

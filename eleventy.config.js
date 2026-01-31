@@ -1,6 +1,75 @@
 import fs from "fs";
 import path from "path";
 import Image from "@11ty/eleventy-img";
+import exifr from "exifr";
+
+// ============================================
+// EXIF Data Cache and Utilities
+// ============================================
+
+/**
+ * Cache for EXIF data to avoid re-reading during build
+ * Key: absolute image path, Value: EXIF data object or null
+ */
+const exifCache = new Map();
+
+/**
+ * EXIF fields to extract from images
+ */
+const EXIF_FIELDS = ["Make", "Model", "LensModel", "LensInfo", "FNumber", "ExposureTime", "ISO"];
+
+/**
+ * Extract EXIF data from an image file
+ * Results are cached to avoid re-reading during build
+ *
+ * @param {string} imagePath - Path to the image file
+ * @returns {Promise<Object|null>} EXIF data object or null if not available
+ */
+async function getExifData(imagePath) {
+  // Resolve to absolute path
+  let resolvedPath = imagePath;
+  if (!path.isAbsolute(imagePath)) {
+    if (imagePath.startsWith("./")) {
+      resolvedPath = path.join(process.cwd(), imagePath.slice(2));
+    } else {
+      resolvedPath = path.join(process.cwd(), "src", imagePath);
+    }
+  }
+
+  // Check cache first
+  if (exifCache.has(resolvedPath)) {
+    return exifCache.get(resolvedPath);
+  }
+
+  // Check if file exists
+  if (!fs.existsSync(resolvedPath)) {
+    exifCache.set(resolvedPath, null);
+    return null;
+  }
+
+  try {
+    const exif = await exifr.parse(resolvedPath, {
+      pick: EXIF_FIELDS
+    });
+
+    // Normalize the result
+    const result = exif ? {
+      make: exif.Make || null,
+      model: exif.Model || null,
+      lens: exif.LensModel || exif.LensInfo || null,
+      aperture: exif.FNumber || null,
+      shutterSpeed: exif.ExposureTime || null,
+      iso: exif.ISO || null
+    } : null;
+
+    exifCache.set(resolvedPath, result);
+    return result;
+  } catch (error) {
+    // Image has no EXIF or couldn't be read
+    exifCache.set(resolvedPath, null);
+    return null;
+  }
+}
 
 /**
  * Eleventy configuration for the photoblog
@@ -157,6 +226,7 @@ export default function(eleventyConfig) {
 
   // Collection for all photo albums
   // Reads album.json files from subfolders in src/photos/
+  // Each photo includes its path for EXIF lookup
   eleventyConfig.addCollection("albums", function(collectionApi) {
     const photosDir = path.join(process.cwd(), "src/photos");
     const albums = [];
@@ -182,10 +252,18 @@ export default function(eleventyConfig) {
             const albumDir = path.join(photosDir, entry.name);
             const files = fs.readdirSync(albumDir);
             const photoExtensions = [".jpg", ".jpeg", ".png", ".webp"];
-            const photos = files.filter(file => {
-              const ext = path.extname(file).toLowerCase();
-              return photoExtensions.includes(ext);
-            });
+
+            // Build photo objects with file name and path for EXIF lookup
+            const photos = files
+              .filter(file => {
+                const ext = path.extname(file).toLowerCase();
+                return photoExtensions.includes(ext);
+              })
+              .map(file => ({
+                filename: file,
+                path: `./src/photos/${entry.name}/${file}`,
+                alt: file.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ")
+              }));
 
             albums.push({
               ...albumData,
@@ -225,6 +303,153 @@ export default function(eleventyConfig) {
       return null;
     }
     return albums.find(album => album.slug === slug) || null;
+  });
+
+  // ============================================
+  // EXIF Formatting Filters
+  // ============================================
+
+  /**
+   * Format aperture value as f-stop
+   * @param {number} fNumber - The f-number (e.g., 2.8)
+   * @returns {string} Formatted aperture (e.g., "f/2.8")
+   */
+  eleventyConfig.addFilter("formatAperture", function(fNumber) {
+    if (!fNumber) {
+      return null;
+    }
+    // Round to one decimal place if needed
+    const rounded = Math.round(fNumber * 10) / 10;
+    // Remove trailing .0 for whole numbers
+    const formatted = rounded % 1 === 0 ? rounded.toFixed(0) : rounded.toFixed(1);
+    return `f/${formatted}`;
+  });
+
+  /**
+   * Format shutter speed as human-readable string
+   * @param {number} exposureTime - Shutter speed in seconds (e.g., 0.004 for 1/250s)
+   * @returns {string} Formatted shutter speed (e.g., "1/250s" or "2\"")
+   */
+  eleventyConfig.addFilter("formatShutterSpeed", function(exposureTime) {
+    if (!exposureTime) {
+      return null;
+    }
+    if (exposureTime >= 1) {
+      // For exposures 1 second or longer, show as whole or decimal seconds
+      const formatted = exposureTime % 1 === 0 ? exposureTime.toFixed(0) : exposureTime.toFixed(1);
+      return `${formatted}"`;
+    } else {
+      // For faster shutter speeds, show as fraction
+      const denominator = Math.round(1 / exposureTime);
+      return `1/${denominator}s`;
+    }
+  });
+
+  /**
+   * Format ISO value
+   * @param {number} iso - ISO value (e.g., 400)
+   * @returns {string} Formatted ISO (e.g., "ISO 400")
+   */
+  eleventyConfig.addFilter("formatISO", function(iso) {
+    if (!iso) {
+      return null;
+    }
+    return `ISO ${iso}`;
+  });
+
+  /**
+   * Format camera make and model into a clean string
+   * Handles cases where model already includes make
+   * @param {string} make - Camera manufacturer (e.g., "Canon")
+   * @param {string} model - Camera model (e.g., "Canon EOS R5" or "EOS R5")
+   * @returns {string} Formatted camera name (e.g., "Canon EOS R5")
+   */
+  eleventyConfig.addFilter("formatCamera", function(make, model) {
+    if (!make && !model) {
+      return null;
+    }
+    if (!make) {
+      return model;
+    }
+    if (!model) {
+      return make;
+    }
+    // Check if model already starts with make (case-insensitive)
+    if (model.toLowerCase().startsWith(make.toLowerCase())) {
+      return model;
+    }
+    return `${make} ${model}`;
+  });
+
+  /**
+   * Async filter to get EXIF data for an image path
+   * Use with await in templates or with the asyncEach plugin
+   *
+   * @param {string} imagePath - Path to the image
+   * @returns {Promise<Object|null>} EXIF data object
+   */
+  eleventyConfig.addAsyncFilter("getExifData", async function(imagePath) {
+    return await getExifData(imagePath);
+  });
+
+  /**
+   * Pre-build event: Extract EXIF data for all photos
+   * This populates the cache before templates are rendered
+   */
+  eleventyConfig.on("eleventy.before", async () => {
+    const photosDir = path.join(process.cwd(), "src/photos");
+
+    if (!fs.existsSync(photosDir)) {
+      return;
+    }
+
+    const entries = fs.readdirSync(photosDir, { withFileTypes: true });
+    const photoExtensions = [".jpg", ".jpeg", ".png", ".webp"];
+    const exifPromises = [];
+
+    for (const entry of entries) {
+      if (entry.isDirectory()) {
+        const albumDir = path.join(photosDir, entry.name);
+        const files = fs.readdirSync(albumDir);
+
+        for (const file of files) {
+          const ext = path.extname(file).toLowerCase();
+          if (photoExtensions.includes(ext)) {
+            const photoPath = path.join(albumDir, file);
+            exifPromises.push(getExifData(photoPath));
+          }
+        }
+      }
+    }
+
+    // Extract EXIF for all photos in parallel
+    await Promise.all(exifPromises);
+    console.log(`[EXIF] Extracted EXIF data for ${exifPromises.length} photos`);
+  });
+
+  /**
+   * Synchronous filter to get cached EXIF data
+   * Should be used after eleventy.before has run
+   *
+   * @param {string} imagePath - Path to the image
+   * @returns {Object|null} Cached EXIF data or null
+   */
+  eleventyConfig.addFilter("getCachedExif", function(imagePath) {
+    if (!imagePath) {
+      return null;
+    }
+
+    // Resolve to absolute path
+    let resolvedPath = imagePath;
+    if (!path.isAbsolute(imagePath)) {
+      if (imagePath.startsWith("./")) {
+        resolvedPath = path.join(process.cwd(), imagePath.slice(2));
+      } else {
+        resolvedPath = path.join(process.cwd(), "src", imagePath);
+      }
+    }
+
+    return exifCache.get(resolvedPath) || null;
   });
 
   return {

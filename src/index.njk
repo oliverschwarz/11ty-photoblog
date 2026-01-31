@@ -18,8 +18,14 @@ description: A minimalistic photoblog where photos speak for themselves.
     <div class="home-album-content">
       {% if defaultAlbum.photoCount > 0 %}
         <div class="photo-grid">
-          {# Photo grid will be implemented in a later phase #}
-          <p class="text-muted">Photo grid coming soon. {{ defaultAlbum.photoCount }} photos in this album.</p>
+          {% for photoItem in defaultAlbum.photos %}
+            {% set photo = {
+              path: photoItem.path,
+              alt: photoItem.alt,
+              exif: photoItem.path | getCachedExif
+            } %}
+            {% include "partials/photo.njk" %}
+          {% endfor %}
         </div>
       {% else %}
         <p class="text-muted">No photos yet. Add images to <code>src/photos/{{ defaultAlbum.folderName }}/</code> to get started.</p>

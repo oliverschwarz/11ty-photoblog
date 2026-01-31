@@ -1,0 +1,54 @@
+{#
+  EXIF Data Display Partial
+
+  Displays formatted EXIF metadata for a photo.
+  Only renders if EXIF data exists.
+
+  Parameters (passed via the `exif` object):
+    - exif.make: Camera manufacturer
+    - exif.model: Camera model
+    - exif.lens: Lens model or info
+    - exif.aperture: F-number (e.g., 2.8)
+    - exif.shutterSpeed: Exposure time in seconds
+    - exif.iso: ISO sensitivity
+
+  Usage:
+    {% set exif = photo.exif %}
+    {% include "partials/exif.njk" %}
+#}
+
+{% if exif and (exif.make or exif.model or exif.lens or exif.aperture or exif.shutterSpeed or exif.iso) %}
+  <div class="exif-data">
+    {# Camera info #}
+    {% set camera = exif.make | formatCamera(exif.model) %}
+    {% if camera %}
+      <span class="exif-item exif-camera">{{ camera }}</span>
+    {% endif %}
+
+    {# Lens info #}
+    {% if exif.lens %}
+      <span class="exif-item exif-lens">{{ exif.lens }}</span>
+    {% endif %}
+
+    {# Exposure settings #}
+    <span class="exif-settings">
+      {# Aperture #}
+      {% set aperture = exif.aperture | formatAperture %}
+      {% if aperture %}
+        <span class="exif-item exif-aperture">{{ aperture }}</span>
+      {% endif %}
+
+      {# Shutter speed #}
+      {% set shutter = exif.shutterSpeed | formatShutterSpeed %}
+      {% if shutter %}
+        <span class="exif-item exif-shutter">{{ shutter }}</span>
+      {% endif %}
+
+      {# ISO #}
+      {% set isoValue = exif.iso | formatISO %}
+      {% if isoValue %}
+        <span class="exif-item exif-iso">{{ isoValue }}</span>
+      {% endif %}
+    </span>
+  </div>
+{% endif %}
