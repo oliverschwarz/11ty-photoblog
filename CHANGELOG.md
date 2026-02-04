@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-02-04
+
 ### Added
 
 - Individual photo pages with dedicated URLs (`/albums/{album-slug}/{photo-slug}/`)
@@ -17,7 +19,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `photoSlug` filter for generating URL-friendly photo slugs
 - `getPrevPhoto` and `getNextPhoto` filters for photo navigation
 - Photo page CSS styles with responsive design
-- Sample photos in sample-album for testing
 - Responsive CSS grid gallery with square aspect ratio thumbnails
 - Gallery hover effects with subtle zoom
 - Touch-friendly gallery for mobile devices
@@ -27,6 +28,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - About page with placeholder content at `/about/`
 - Page layout for prose content
 - Prose typography styles for optimal reading
+- Documentation for site configuration and default album setting
+
+### Removed
+
+- Sample album (replaced with user's own photos)
 
 ## [0.1.0] - 2026-01-31
 
@@ -51,5 +57,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README.md with setup instructions and decision log
 - .gitignore for Node.js and Eleventy
 
-[Unreleased]: https://github.com/username/11ty-photoblog/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/username/11ty-photoblog/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/username/11ty-photoblog/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/username/11ty-photoblog/releases/tag/v0.1.0

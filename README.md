@@ -47,14 +47,29 @@ The built site will be in the `_site` directory.
 
 ### Creating an Album
 
-1. Create a new folder in `src/photos/` with a descriptive name:
+1. Create a new folder in `src/photos/` with a URL-friendly name:
    ```
    src/photos/trip-to-paris/
    ```
 
-2. Add your photos (JPEG, PNG) to the album folder
+2. Create an `album.json` file in the folder with album metadata:
+   ```json
+   {
+     "title": "Trip to Paris",
+     "description": "Photos from my spring visit to Paris",
+     "date": "2026-03-15"
+   }
+   ```
 
-3. Create an album data file (implementation coming in future version)
+   | Field | Required | Description |
+   |-------|----------|-------------|
+   | `title` | Yes | Display name for the album |
+   | `description` | No | Short description shown on album pages |
+   | `date` | Yes | Date for sorting albums (newest first) |
+
+3. Add your photos (JPEG, PNG) to the album folder
+
+The album will be automatically discovered and available at `/albums/trip-to-paris/`.
 
 ### Photo Requirements
 
@@ -104,13 +119,45 @@ The image shortcode generates a `<picture>` element with:
 
 ## Configuration
 
-Configuration options will be available in `src/_data/site.json` (coming in future version).
+Site configuration is managed in `src/_data/site.json`:
 
-Planned options:
-- Site title and description
-- Default album selection
-- Number of photos per page
-- EXIF fields to display
+```json
+{
+  "title": "Photoblog",
+  "description": "A minimalistic photoblog where photos speak for themselves",
+  "author": "Photographer",
+  "defaultAlbum": "random-photostream",
+  "baseUrl": "https://example.com"
+}
+```
+
+### Configuration Options
+
+| Option | Description |
+|--------|-------------|
+| `title` | Site title displayed in the header and browser tab |
+| `description` | Site description for meta tags and RSS feed |
+| `author` | Author name for RSS feed and meta tags |
+| `defaultAlbum` | Album slug to display on the home page (see below) |
+| `baseUrl` | Base URL for RSS feed links and canonical URLs |
+
+### Setting the Default Album
+
+The `defaultAlbum` option controls which album is displayed on the home page. Set it to the **folder name** of the album under `src/photos/`:
+
+```json
+{
+  "defaultAlbum": "trip-to-paris"
+}
+```
+
+This corresponds to the album folder at `src/photos/trip-to-paris/`.
+
+**Behavior:**
+- When set: The home page displays a gallery grid of photos from that album
+- When not set or invalid: The home page shows a welcome message and links to browse all albums
+
+To change the default album, simply update the `defaultAlbum` value and rebuild the site.
 
 ## Project Structure
 
