@@ -1,17 +1,19 @@
 {% extends "layouts/base.njk" %}
 
+{% block head %}
+  <script src="/assets/js/photo-nav.js" defer></script>
+{% endblock %}
+
 {% block content %}
 <article class="photo-page">
   {% set exif = photo.path | getCachedExif %}
 
   <header class="photo-page-header">
-    <nav class="photo-breadcrumb" aria-label="Breadcrumb">
-      <a href="/albums/">Albums</a>
-      <span class="breadcrumb-separator" aria-hidden="true">/</span>
-      <a href="/albums/{{ photo.album }}/">{{ photo.albumTitle }}</a>
-      <span class="breadcrumb-separator" aria-hidden="true">/</span>
-      <span class="breadcrumb-current">{{ photo.index + 1 }} of {{ photo.total }}</span>
-    </nav>
+    <a href="/albums/{{ photo.album }}/" class="photo-back-link" aria-label="Back to {{ photo.albumTitle }}">
+      <span class="photo-back-arrow" aria-hidden="true">&larr;</span>
+      {{ photo.albumTitle }}
+    </a>
+    <div class="photo-counter">{{ photo.index + 1 }} / {{ photo.total }}</div>
   </header>
 
   <figure class="photo-page-image">

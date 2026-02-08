@@ -19,7 +19,7 @@ eleventyComputed:
     <p class="album-meta text-muted">
       <span class="album-photo-count">{{ album.photoCount }} photo{% if album.photoCount != 1 %}s{% endif %}</span>
       {% if album.date %}
-        <span class="album-date">{{ album.date }}</span>
+        <time class="album-date" datetime="{{ album.date }}">{{ album.date }}</time>
       {% endif %}
     </p>
   </header>

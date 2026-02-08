@@ -93,7 +93,7 @@ The photoblog uses [@11ty/eleventy-img](https://www.11ty.dev/docs/plugins/image/
 The image shortcode generates a `<picture>` element with:
 - Multiple `srcset` entries for different viewport sizes
 - `sizes` attribute for responsive behavior
-- `loading="lazy"` for lazy loading below the fold
+- `loading="lazy"` for lazy loading below the fold (or `loading="eager"` with `fetchpriority="high"` for above-fold images)
 - `decoding="async"` for non-blocking image decode
 
 ### Usage in Templates
@@ -187,6 +187,8 @@ To change the default album, simply update the `defaultAlbum` value and rebuild 
 | `npm start` | Start development server with hot reload |
 | `npm run build` | Build for production |
 | `npm run clean` | Remove built files |
+| `npm test` | Run the Playwright e2e test suite |
+| `npm run test:e2e` | Alias for `npm test` |
 
 ## Design Philosophy
 

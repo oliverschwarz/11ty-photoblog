@@ -116,7 +116,7 @@ export default function(eleventyConfig) {
    *   {% image "./src/photos/album/photo.jpg", "Description of the photo" %}
    *   {% image photo.path, photo.alt, "(max-width: 768px) 100vw, 50vw" %}
    */
-  eleventyConfig.addAsyncShortcode("image", async function(src, alt, sizes = "100vw") {
+  eleventyConfig.addAsyncShortcode("image", async function(src, alt, sizes = "100vw", eager = false) {
     // Alt text is required for accessibility
     if (alt === undefined) {
       throw new Error(`Missing alt text for image: ${src}`);
@@ -170,9 +170,13 @@ export default function(eleventyConfig) {
       const imageAttributes = {
         alt,
         sizes,
-        loading: "lazy",
+        loading: eager ? "eager" : "lazy",
         decoding: "async",
       };
+
+      if (eager) {
+        imageAttributes.fetchpriority = "high";
+      }
 
       return Image.generateHTML(metadata, imageAttributes);
     } catch (error) {

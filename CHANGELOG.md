@@ -7,6 +7,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-02-08
+
+### Added
+
+- RSS icon in top navigation bar with inline SVG (dot + signal arcs), accessible via `aria-label`
+- End-to-end test suite with Playwright (126 tests across 10 spec files)
+  - Home page, navigation, albums, photo pages, about page
+  - RSS/Atom feed validation
+  - Dark mode and theme toggle
+  - Responsive images (srcset, sizes, WebP, lazy loading)
+  - Accessibility (landmarks, alt text, lang, focus styles, aria-hidden)
+  - Performance (no external fonts, system stack, deferred scripts)
+- `npm test` and `npm run test:e2e` scripts for running the test suite
+- Skip-to-content link for keyboard/screen reader accessibility
+- `<meta name="color-scheme" content="light dark">` to prevent browser chrome flash
+- `{% block head %}` in base layout for page-specific resource loading
+- `fetchpriority="high"` and `eager` loading support on the image shortcode
+- `.skip-link` CSS with focus-reveal behavior
+
+### Changed
+
+- **Photo page redesigned for minimalism** (Apple HIG-inspired):
+  - Breadcrumb navigation replaced with subtle back arrow + album title link
+  - Photo counter (`1 / 3`) replaces verbose breadcrumb position
+  - EXIF metadata centered, reduced to 11px at 70% opacity (reveals on hover)
+  - Footer border removed — generous whitespace only
+  - Photo nav links are now borderless text, not boxed buttons
+  - Max image height increased from 80vh to 85vh
+- `photo-nav.js` loaded only on photo pages instead of globally
+- Album dates wrapped in semantic `<time>` elements with `datetime` attributes
+- Footer markup simplified — removed unnecessary wrapper `<div>`
+- Git workflow updated from custom branch strategy to GitHub Flow
+- `scroll-behavior: smooth` wrapped in `prefers-reduced-motion` media query
+
+### Removed
+
+- Body `background-color`/`color` transition (caused theme flash on page load)
+- Unused `.photo-grid` legacy CSS section (~25 lines)
+- Unused `.grid-2`, `.grid-3`, `.grid-4` utility classes (~25 lines)
+- Redundant `.prose em { font-style: italic }` rule
+
 ## [0.2.1] - 2026-02-04
 
 ### Fixed
@@ -60,7 +101,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README.md with setup instructions and decision log
 - .gitignore for Node.js and Eleventy
 
-[Unreleased]: https://github.com/username/11ty-photoblog/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/username/11ty-photoblog/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/username/11ty-photoblog/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/username/11ty-photoblog/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/username/11ty-photoblog/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/username/11ty-photoblog/releases/tag/v0.1.0

@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>{% if title %}{{ title }} | {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ description | default(site.description) }}">
   <link rel="stylesheet" href="/assets/css/main.css">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }} Feed" href="/feed.xml">
   <script src="/assets/js/theme.js" defer></script>
-  <script src="/assets/js/photo-nav.js" defer></script>
+  {% block head %}{% endblock %}
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
   <header class="site-header">
     <div class="container">
       {% include "partials/nav.njk" %}
     </div>
   </header>
 
-  <main class="site-main">
+  <main class="site-main" id="main-content">
     <div class="container">
       {% block content %}
         {{ content | safe }}
@@ -26,11 +28,9 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-content">
-        <p class="footer-text">&copy; {{ page.date.getFullYear() }} {{ site.title }}</p>
-        <a href="/feed.xml" class="footer-rss" aria-label="RSS Feed">RSS</a>
-      </div>
+    <div class="container footer-content">
+      <p class="footer-text">&copy; {{ page.date.getFullYear() }} {{ site.title }}</p>
+      <a href="/feed.xml" class="footer-rss" aria-label="RSS Feed">RSS</a>
     </div>
   </footer>
 </body>

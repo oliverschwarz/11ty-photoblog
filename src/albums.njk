@@ -21,7 +21,7 @@ description: Browse all photo albums
             <p class="album-card-meta">
               <span class="album-card-count">{{ album.photoCount }} photo{% if album.photoCount != 1 %}s{% endif %}</span>
               {% if album.date %}
-                <span class="album-card-date">{{ album.date }}</span>
+                <time class="album-card-date" datetime="{{ album.date }}">{{ album.date }}</time>
               {% endif %}
             </p>
           </div>

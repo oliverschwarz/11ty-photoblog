@@ -69,14 +69,23 @@ Show only essential photo metadata:
 - Shutter speed
 - ISO
 
-## Git Workflow - CRITICAL
+## Git Workflow - GitHub Flow
 
 ### Branch Strategy
 
-1. **All work happens on feature branches** prefixed with `feature/oliver-`
-2. **Never push to remote** without explicit user confirmation
-3. **Merge via Pull Requests only** - ask user before merging to main
-4. **Main branch is protected** - no direct commits
+1. **`main` is always deployable** - it reflects the current production state
+2. **Create feature branches from `main`** for all new work
+3. **Open a Pull Request** when work is ready for review
+4. **Merge to `main` via PR** after review, then delete the feature branch
+5. **Never push to remote** without explicit user confirmation
+6. **Never force push**
+
+### Branch Naming
+
+Use descriptive, lowercase, hyphenated names:
+- `feature/add-album-grid`
+- `fix/dark-mode-contrast`
+- `docs/update-readme`
 
 ### Commit Messages
 
@@ -135,7 +144,7 @@ npm run clean
 git branch
 
 # Create new feature branch
-git checkout -b feature/oliver-<feature-name>
+git checkout -b feature/<feature-name>
 ```
 
 ## Configuration Files

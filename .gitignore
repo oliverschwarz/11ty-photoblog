@@ -7,6 +7,9 @@ _site/
 # Cache
 .cache/
 
+# Local Claude stuff
+.claude/
+
 # Eleventy-img cache
 .cache/eleventy-img/
 
