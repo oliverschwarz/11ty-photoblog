@@ -1,6 +1,6 @@
 {
   "name": "11ty-photoblog",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "A minimalistic photoblog built with Eleventy - letting photos speak for themselves",
   "type": "module",
   "main": "eleventy.config.js",
