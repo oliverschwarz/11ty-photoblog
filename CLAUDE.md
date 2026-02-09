@@ -140,6 +140,9 @@ npm run build
 # Clean build output
 npm run clean
 
+# Run e2e tests (from tests/ directory)
+cd tests && npm install && npm test
+
 # Check current git branch
 git branch
 

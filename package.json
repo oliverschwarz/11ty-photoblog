@@ -7,9 +7,7 @@
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy",
-    "clean": "rm -rf _site",
-    "test": "npx playwright test",
-    "test:e2e": "npx playwright test"
+    "clean": "rm -rf _site"
   },
   "keywords": [
     "eleventy",
@@ -28,8 +26,5 @@
   },
   "engines": {
     "node": ">=18.0.0"
-  },
-  "devDependencies": {
-    "@playwright/test": "^1.50.0"
   }
 }

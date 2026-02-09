@@ -1,5 +1,9 @@
 # Dependencies
 node_modules/
+tests/node_modules/
+
+# Release archives
+dist/
 
 # Build output
 _site/

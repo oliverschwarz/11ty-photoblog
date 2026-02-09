@@ -231,6 +231,7 @@ To change the default album, simply update the `defaultAlbum` value and rebuild 
 │   ├── photos/          # Album folders with photos
 │   ├── pages/           # Static pages (about, etc.)
 │   └── index.njk        # Home page
+├── tests/               # Playwright e2e tests (separate dependencies)
 ├── _site/               # Built output (git-ignored)
 ├── eleventy.config.js   # Eleventy configuration
 ├── package.json         # Dependencies and scripts
@@ -246,8 +247,17 @@ To change the default album, simply update the `defaultAlbum` value and rebuild 
 | `npm start` | Start development server with hot reload |
 | `npm run build` | Build for production |
 | `npm run clean` | Remove built files |
-| `npm test` | Run the Playwright e2e test suite |
-| `npm run test:e2e` | Alias for `npm test` |
+
+### Running Tests
+
+The e2e test suite lives in the `tests/` directory with its own dependencies. To run tests:
+
+```bash
+cd tests
+npm install
+npx playwright install chromium
+npm test
+```
 
 ## Design Philosophy
 

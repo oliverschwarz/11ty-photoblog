@@ -7,7 +7,7 @@ import { defineConfig } from "@playwright/test";
  * the local server. The site is built and served automatically.
  */
 export default defineConfig({
-  testDir: "./tests",
+  testDir: ".",
   timeout: 30000,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
@@ -27,6 +27,7 @@ export default defineConfig({
 
   webServer: {
     command: "npx eleventy --serve --port=8274",
+    cwd: "..",
     port: 8274,
     timeout: 120000,
     reuseExistingServer: !process.env.CI,
