@@ -21,17 +21,28 @@ A minimalistic photoblog built with [Eleventy](https://www.11ty.dev/) - designed
 
 ### Installation
 
-```bash
-# Clone the repository
-git clone <repository-url>
-cd 11ty-photoblog
+1. **Fork or clone the repository** to use it as a starting point for your own photoblog:
 
-# Install dependencies
-npm install
+   ```bash
+   git clone <repository-url>
+   cd 11ty-photoblog
+   ```
 
-# Start development server
-npm start
-```
+2. **Install dependencies**:
+
+   ```bash
+   npm install
+   ```
+
+3. **Configure your site** by editing `src/_data/site.json` with your own title, description, author, and base URL.
+
+4. **Replace the sample album** in `src/photos/` with your own photos (see [Adding Photos](#adding-photos) below).
+
+5. **Start the development server**:
+
+   ```bash
+   npm start
+   ```
 
 The site will be available at `http://localhost:8080`.
 
@@ -42,6 +53,54 @@ npm run build
 ```
 
 The built site will be in the `_site` directory.
+
+### Upgrading
+
+If you forked or cloned the original repository, you can pull in newer versions by merging from upstream:
+
+1. **Add the upstream remote** (only needed once):
+
+   ```bash
+   git remote add upstream <original-repository-url>
+   ```
+
+2. **Fetch and merge** the latest changes:
+
+   ```bash
+   git fetch upstream
+   git merge upstream/main
+   ```
+
+3. **Install any new or updated dependencies**:
+
+   ```bash
+   npm install
+   ```
+
+4. **Review the [CHANGELOG](CHANGELOG.md)** for breaking changes or new configuration options that may require updates to your `src/_data/site.json` or templates.
+
+If you encounter merge conflicts in files you have customized (layouts, CSS, configuration), resolve them by keeping your changes where appropriate and adopting upstream fixes or features as needed.
+
+#### Manual Upgrade
+
+If you are not tracking the upstream repository, you can upgrade manually:
+
+1. **Download or clone** the latest release into a temporary directory.
+2. **Copy the following framework files** into your project, replacing the existing ones:
+   - `eleventy.config.js`
+   - `package.json`
+   - `src/_includes/` (layouts and partials)
+   - `src/assets/css/`
+   - `src/index.njk`
+3. **Install any new or updated dependencies**:
+
+   ```bash
+   npm install
+   ```
+
+4. **Review the [CHANGELOG](CHANGELOG.md)** for breaking changes that may require updates to your `src/_data/site.json` or album metadata.
+
+Your content — photos in `src/photos/`, site configuration in `src/_data/site.json`, and custom pages in `src/pages/` — is not affected by this process.
 
 ## Adding Photos
 
