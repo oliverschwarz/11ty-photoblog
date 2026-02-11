@@ -7,7 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.4.0] - 2026-02-09
+## [0.4.0] - 2026-02-11
+
+### Fixed
+
+- RSS feed XML declaration now starts on line 1 (was preceded by empty line, breaking feed parsers)
+
+### Added
+
+- Test for valid XML structure: XML declaration must be the first characters in feed.xml
 
 ### Changed
 

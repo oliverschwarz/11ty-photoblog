@@ -7,12 +7,17 @@ test.describe("RSS/Atom Feed", () => {
     expect(response.status()).toBe(200);
   });
 
-  test("feed.xml contains valid XML with Atom feed structure", async ({ request }) => {
+  test("feed.xml starts with XML declaration on the first line", async ({ request }) => {
     const response = await request.get("/feed.xml");
     const body = await response.text();
 
-    // Must start with XML declaration (allowing leading whitespace from template)
-    expect(body).toContain('<?xml version="1.0" encoding="utf-8"?>');
+    // XML declaration must be the very first characters — no leading whitespace
+    expect(body).toMatch(/^<\?xml version="1\.0" encoding="utf-8"\?>/);
+  });
+
+  test("feed.xml contains valid Atom feed structure", async ({ request }) => {
+    const response = await request.get("/feed.xml");
+    const body = await response.text();
 
     // Must have Atom feed namespace
     expect(body).toContain('<feed xmlns="http://www.w3.org/2005/Atom">');
