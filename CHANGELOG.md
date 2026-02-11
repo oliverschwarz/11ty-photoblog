@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.4.0] - 2026-02-11
+## [0.4.1] - 2026-02-11
 
 ### Fixed
 
@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Test for valid XML structure: XML declaration must be the first characters in feed.xml
+
+## [0.4.0] - 2026-02-09
 
 ### Changed
 
@@ -124,7 +126,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README.md with setup instructions and decision log
 - .gitignore for Node.js and Eleventy
 
-[Unreleased]: https://github.com/username/11ty-photoblog/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/username/11ty-photoblog/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/username/11ty-photoblog/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/username/11ty-photoblog/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/username/11ty-photoblog/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/username/11ty-photoblog/compare/v0.2.1...v0.3.0
